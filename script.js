@@ -61,7 +61,7 @@ document.getElementById("openCurtain").addEventListener("click", function () {
     curtain.classList.add("curtains-open");
 
     setTimeout(function () {
-        window.location.href = "birthday.html";
+        window.location.href = "Birthday.html";
     }, 2000);
 
 });
