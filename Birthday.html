@@ -78,8 +78,7 @@
 
         </div>
 
-        <div class="photo-flow">
-
+        <div class="heart-photo-album">
             <img src="images/photo1.jpg" alt="Photo 1">
             <img src="images/photo2.jpg" alt="Photo 2">
             <img src="images/photo3.jpg" alt="Photo 3">
@@ -92,13 +91,28 @@
             <img src="images/photo1.jpg" alt="Photo 10">
             <img src="images/photo2.jpg" alt="Photo 11">
             <img src="images/photo3.jpg" alt="Photo 12">
-            <img src="images/photo4.jpg" alt="Photo 13">
-            <img src="images/photo5.jpg" alt="Photo 14">
-            <img src="images/photo6.jpg" alt="Photo 15">
-            <img src="images/photo7.jpg" alt="Photo 16">
-            <img src="images/photo8.jpg" alt="Photo 17">
-            <img src="images/photo9.jpg" alt="Photo 18">
 
+        </div>
+
+        <div class="page-sparkles memory-sparkles">
+            <span>𐙚</span>
+            <span>🦢</span>
+            <span>🎀</span>
+            <span>🌷</span>
+            <span>🦋</span>
+            <span>🧣</span>
+            <span>𝟏𝟏:𝟏𝟏</span>
+            <span>‹𝟹</span>
+            <span>🦄</span>
+            <span>✴</span>
+            <span>🍂</span>
+            <span>𑣲</span>
+            <span>˚₊‧</span>
+            <span>🪽</span>
+            <span>⋆｡°✩</span>
+            <span>🪷</span>
+            <span>୨ৎ</span>
+            <span>✧</span>
         </div>
 
     </section>
@@ -215,21 +229,53 @@
     <!-- CENTERED BIRTHDAY PAGE -->
     <section class="birthday-typography-page" id="birthdayTypographyPage">
         <div class="birthday-typography">
+
             <p>A DAY MADE FOR YOU</p>
             <h1>Happy<br>Birthday</h1>
             <span>DECEMBER 30 · CELEBRATE YOU</span>
+        </div>
+        <div class="pendant-string"></div>
+
+        <div class="page-sparkles typography-sparkles">
+            <span>𐙚</span>
+            <span>🦢</span>
+            <span>🎀</span>
+            <span>🌷</span>
+            <span>🦋</span>
+            <span>🧣</span>
+            <span>𝟏𝟏:𝟏𝟏</span>
+            <span>‹𝟹</span>
+            <span>🦄</span>
+            <span>✴</span>
+            <span>🍂</span>
+            <span>𑣲</span>
+        </div>
+
         </div>
     </section>
 
     <!-- PENDANT GIFT REVEAL PAGE -->
     <section class="pendant-page" id="pendantPage">
-        <div class="pendant-string"></div>
 
         <div class="pendant">
             <div class="pendant-frame">
                 <img src="images/photo1.jpg" alt="A special memory">
             </div>
         </div>
+
+        <div class="page-sparkles pendant-sparkles">
+            <span>𐙚</span>
+            <span>🦢</span>
+            <span>🎀</span>
+            <span>🌷</span>
+            <span>🦋</span>
+            <span>𝟏𝟏:𝟏𝟏</span>
+            <span>‹𝟹</span>
+            <span>✴</span>
+            <span>🍂</span>
+            <span>୨ৎ</span>
+        </div>
+
     </section>
 
     <!-- FINAL PHONE PAGE -->
@@ -301,6 +347,13 @@
         }, 5000);
 
         ageNumber.addEventListener("click", function () {
+            if (music.paused) {
+                music.play().then(() => {
+                    musicBtn.textContent = "Ⅱ";
+                }).catch(() => {
+                    musicBtn.textContent = "▶";
+                });
+            }
 
             if (ageNumber.textContent.trim() === "16") {
                 tapHint.style.display = "none";
@@ -332,7 +385,7 @@
                         const rotation = index % 2 === 0 ? -100 : 100;
 
                         return `<span class="flying-letter"
-        style="--x:${x}px; --y:${y}px; --r:${rotation}deg; --delay:${index * 0.09}s">${letter}</span>`;
+        style="--x:${x}px; --y:${y}px; --r:${rotation}deg; --delay:${index * 0.30}s">${letter}</span>`;
                     }).join("");
                     birthdayText.style.display = "block";
                     birthdayText.classList.remove("start-rise");
@@ -343,7 +396,7 @@
 
                     setTimeout(function () {
                         birthdayText.style.display = "none";
-                    }, 7000);
+                    }, 11000);
 
                 }, 1200);
 
@@ -351,62 +404,12 @@
 
         });
 
-        // CURVED CONTINUOUS PHOTO ANIMATION
+        // HEART PHOTO ALBUM
 
-        const photoFlow = document.querySelector(".photo-flow");
-        const curvePath = document.getElementById("curvePath");
+        const heartAlbum = document.querySelector(".heart-photo-album");
 
-        if (photoFlow && curvePath) {
-
-            const photos = [...photoFlow.querySelectorAll("img")];
-            const svg = curvePath.ownerSVGElement;
-            const pathLength = curvePath.getTotalLength();
-
-            photos.forEach((photo) => {
-                photo.style.position = "absolute";
-                photo.style.margin = "0";
-            });
-
-            function movePhotos() {
-
-                const time = (Date.now() % 45000) / 45000;
-                const svgRect = svg.getScreenCTM();
-                const flowRect = photoFlow.getBoundingClientRect();
-
-                photos.forEach((photo, index) => {
-
-
-                    const spacing = pathLength / photos.length;
-
-                    const distance =
-                        (index * spacing + time * pathLength) % pathLength;
-
-                    const point = curvePath.getPointAtLength(distance);
-
-                    const svgPoint = svg.createSVGPoint();
-                    svgPoint.x = point.x;
-                    svgPoint.y = point.y;
-
-                    const screenPoint = svgPoint.matrixTransform(svgRect);
-
-                    photo.style.left =
-                        (screenPoint.x - flowRect.left - photo.offsetWidth / 2) + "px";
-
-                    photo.style.top =
-                        (screenPoint.y - flowRect.top - photo.offsetHeight / 2) + "px";
-
-                    photo.style.setProperty(
-                        "--photo-rotation",
-                        `${index % 2 === 0 ? -8 : 8}deg`
-                    );
-
-
-                });
-
-                requestAnimationFrame(movePhotos);
-            }
-
-            movePhotos();
+        if (heartAlbum) {
+            heartAlbum.style.display = "block";
         }
 
         // MINI NAVIGATOR
