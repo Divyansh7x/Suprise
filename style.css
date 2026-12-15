@@ -261,6 +261,8 @@ body {
 .balloons span {
     display: inline-block;
     animation: balloonFloat 3s ease-in-out infinite alternate;
+    will-change: transform;
+    backface-visibility: hidden;
 }
 
 .balloons span:nth-child(2) {
@@ -411,6 +413,7 @@ body {
         text-shadow: 0 0 60px #ff4500;
     }
 }
+
 /* REALISTIC BALLOONS */
 
 .balloons {
@@ -537,6 +540,8 @@ body {
     display: inline-block;
     animation: letterFlyAway 5.8s ease-in forwards;
     animation-delay: var(--delay);
+    will-change: transform, opacity;
+    backface-visibility: hidden;
 }
 
 .letter-space {
@@ -643,6 +648,8 @@ body {
     color: #222;
     cursor: pointer;
     flex-shrink: 0;
+    transition: transform 0.25s ease, background 0.25s ease;
+    cursor: pointer;
 }
 
 .music-info {
@@ -1343,7 +1350,7 @@ body {
     right: 8%;
     bottom: 7%;
     border: 8px solid white;
-    box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
     transform: rotate(8deg);
 }
 
@@ -1359,6 +1366,7 @@ body {
     background-repeat: no-repeat;
     overflow: hidden;
 }
+
 .full-photo-caption {
     position: absolute;
     left: 8%;
@@ -1390,6 +1398,8 @@ body {
     justify-content: center;
     align-items: center;
     text-align: center;
+    position: relative;
+    overflow: visible;
 }
 
 .birthday-typography p {
@@ -1422,26 +1432,29 @@ body {
     background: #f8f5ed;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     overflow: hidden;
 }
 
 .pendant-string {
     position: absolute;
-    top: 0;
+    top: 50%;
     left: 50%;
     width: 2px;
-    height: 32%;
+    height: 50vh;
     background: linear-gradient(#b9a17b, #dfc99e);
+    z-index: 5;
 }
-
 .pendant {
     position: absolute;
-    top: 32%;
+    top: 0;
     left: 50%;
     transform: translateX(-50%);
     animation: pendantSwing 3s ease-in-out infinite alternate;
     transform-origin: top center;
+    transform-origin: top center;
+    will-change: transform;
+    z-index: 4;
 }
 
 .pendant-frame {
@@ -1450,7 +1463,7 @@ body {
     padding: 9px;
     background: linear-gradient(135deg, #e8d19a, #a98548, #f4dfaa);
     border-radius: 48% 48% 50% 50%;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
 }
 
 .pendant-frame img {
@@ -1461,8 +1474,13 @@ body {
 }
 
 @keyframes pendantSwing {
-    from { rotate: -5deg; }
-    to { rotate: 5deg; }
+    from {
+        rotate: -5deg;
+    }
+
+    to {
+        rotate: 5deg;
+    }
 }
 
 .phone-page {
@@ -1482,7 +1500,7 @@ body {
     border: 5px solid #292929;
     border-radius: 38px;
     background: #171717;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
 }
 
 .phone-screen {
@@ -1491,7 +1509,7 @@ body {
     position: relative;
     overflow: hidden;
     border-radius: 27px;
-    background: #fff8f3;
+    background: #F8F5EF;
     text-align: center;
 }
 
@@ -1870,12 +1888,10 @@ body {
     height: 100%;
     z-index: 5;
     background:
-        repeating-linear-gradient(
-            90deg,
+        repeating-linear-gradient(90deg,
             #300503 0px,
             #6b100d 35px,
-            #3b0705 70px
-        );
+            #3b0705 70px);
     transition: transform 2s ease-in-out;
 }
 
@@ -1900,4 +1916,461 @@ body {
 .countdown-content {
     position: relative;
     z-index: 6;
+}
+
+/* CLEAN HEART PHOTO ALBUM */
+
+.heart-photo-album {
+    position: absolute;
+    width: min(520px, 90vw);
+    height: 420px;
+    right: 8%;
+    top: 10%;
+    margin: 0;
+    transform-origin: center;
+    animation: heartFloat 12s ease-in-out infinite;
+}
+
+.heart-photo-album img {
+    position: absolute;
+    width: 11%;
+    height: 16%;
+    object-fit: cover;
+    border: 3px solid white;
+    border-radius: 7px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+    transform: translate(-50%, -50%);
+    filter: grayscale(100%);
+    transition: filter 0.4s ease, transform 0.4s ease;
+    cursor: pointer;
+}
+
+/* HEART SHAPE */
+
+.heart-photo-album img:nth-child(1) {
+    left: 25%;
+    top: 17%;
+}
+
+.heart-photo-album img:nth-child(2) {
+    left: 15%;
+    top: 32%;
+}
+
+.heart-photo-album img:nth-child(3) {
+    left: 18%;
+    top: 50%;
+}
+
+.heart-photo-album img:nth-child(4) {
+    left: 30%;
+    top: 68%;
+}
+
+.heart-photo-album img:nth-child(5) {
+    left: 42%;
+    top: 82%;
+}
+
+.heart-photo-album img:nth-child(6) {
+    left: 50%;
+    top: 89%;
+}
+
+.heart-photo-album img:nth-child(7) {
+    left: 58%;
+    top: 82%;
+}
+
+.heart-photo-album img:nth-child(8) {
+    left: 70%;
+    top: 68%;
+}
+
+.heart-photo-album img:nth-child(9) {
+    left: 82%;
+    top: 50%;
+}
+
+.heart-photo-album img:nth-child(10) {
+    left: 85%;
+    top: 32%;
+}
+
+.heart-photo-album img:nth-child(11) {
+    left: 75%;
+    top: 17%;
+}
+
+.heart-photo-album img:nth-child(12) {
+    left: 50%;
+    top: 29%;
+}
+
+/* HOVER COLOUR */
+
+.heart-photo-album img:hover {
+    filter: grayscale(0%);
+    transform: translate(-50%, -50%) scale(1.18);
+    z-index: 99;
+}
+
+/* SLOW MOVEMENT */
+
+@keyframes heartFloat {
+
+    0%,
+    100% {
+        transform: rotate(-2deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(2deg) translateY(-8px);
+    }
+}
+
+/* DECORATIVE FLOATING SYMBOLS */
+
+.birthday-typography-page {
+    position: relative;
+    overflow: hidden;
+}
+
+.page-sparkles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    user-select: none;
+    z-index: 5;
+}
+
+.page-sparkles span {
+    position: absolute;
+    font-size: clamp(18px, 2vw, 28px);
+    opacity: 0.8;
+    animation: sparkleFloat 4s ease-in-out infinite alternate;
+}
+
+.page-sparkles span:nth-child(2n) {
+    animation-delay: 1s;
+}
+
+.page-sparkles span:nth-child(3n) {
+    animation-delay: 2s;
+}
+
+/* HEART PAGE */
+
+.memory-sparkles span:nth-child(1) {
+    top: 12%;
+    left: 48%;
+}
+
+.memory-sparkles span:nth-child(2) {
+    top: 16%;
+    right: 12%;
+}
+
+.memory-sparkles span:nth-child(3) {
+    top: 45%;
+    left: 45%;
+}
+
+.memory-sparkles span:nth-child(4) {
+    bottom: 12%;
+    left: 52%;
+}
+
+.memory-sparkles span:nth-child(5) {
+    top: 8%;
+    right: 35%;
+}
+
+.memory-sparkles span:nth-child(6) {
+    bottom: 10%;
+    right: 8%;
+}
+
+.memory-sparkles span:nth-child(7) {
+    top: 8%;
+    left: 8%;
+    font-size: 17px;
+}
+
+.memory-sparkles span:nth-child(8) {
+    bottom: 8%;
+    left: 40%;
+}
+
+.memory-sparkles span:nth-child(9) {
+    top: 55%;
+    right: 2%;
+}
+
+.memory-sparkles span:nth-child(10) {
+    top: 5%;
+    right: 5%;
+}
+
+.memory-sparkles span:nth-child(11) {
+    bottom: 5%;
+    left: 8%;
+}
+
+.memory-sparkles span:nth-child(12) {
+    top: 30%;
+    right: 45%;
+}
+
+/* A DAY MADE FOR YOU PAGE */
+
+.typography-sparkles span:nth-child(1) {
+    top: 10%;
+    left: 12%;
+}
+
+.typography-sparkles span:nth-child(2) {
+    top: 8%;
+    right: 15%;
+}
+
+.typography-sparkles span:nth-child(3) {
+    top: 35%;
+    left: 8%;
+}
+
+.typography-sparkles span:nth-child(4) {
+    bottom: 12%;
+    left: 15%;
+}
+
+.typography-sparkles span:nth-child(5) {
+    top: 20%;
+    right: 8%;
+}
+
+.typography-sparkles span:nth-child(6) {
+    bottom: 15%;
+    right: 12%;
+}
+
+.typography-sparkles span:nth-child(7) {
+    top: 48%;
+    left: 5%;
+    font-size: 17px;
+}
+
+.typography-sparkles span:nth-child(8) {
+    bottom: 8%;
+    left: 45%;
+}
+
+.typography-sparkles span:nth-child(9) {
+    top: 65%;
+    right: 6%;
+}
+
+.typography-sparkles span:nth-child(10) {
+    top: 8%;
+    left: 45%;
+}
+
+.typography-sparkles span:nth-child(11) {
+    bottom: 8%;
+    right: 42%;
+}
+
+.typography-sparkles span:nth-child(12) {
+    top: 35%;
+    right: 25%;
+}
+
+@keyframes sparkleFloat {
+    from {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    to {
+        transform: translateY(-12px) rotate(8deg);
+    }
+}
+
+/* EXTRA TYPOGRAPHY SPARKLES */
+
+.typography-sparkles span:nth-child(13) {
+    top: 18%;
+    left: 28%;
+}
+
+.typography-sparkles span:nth-child(14) {
+    top: 72%;
+    right: 20%;
+}
+
+.typography-sparkles span:nth-child(15) {
+    bottom: 18%;
+    left: 30%;
+}
+
+.typography-sparkles span:nth-child(16) {
+    top: 80%;
+    left: 12%;
+}
+
+.typography-sparkles span:nth-child(17) {
+    top: 25%;
+    right: 30%;
+}
+
+.typography-sparkles span:nth-child(18) {
+    bottom: 25%;
+    right: 10%;
+}
+
+/* PENDANT PAGE SPARKLES */
+
+.pendant-page {
+    position: relative;
+    overflow: hidden;
+}
+
+.pendant-sparkles span:nth-child(1) {
+    top: 12%;
+    left: 18%;
+}
+
+.pendant-sparkles span:nth-child(2) {
+    top: 20%;
+    right: 15%;
+}
+
+.pendant-sparkles span:nth-child(3) {
+    top: 40%;
+    left: 12%;
+}
+
+.pendant-sparkles span:nth-child(4) {
+    bottom: 18%;
+    left: 20%;
+}
+
+.pendant-sparkles span:nth-child(5) {
+    top: 65%;
+    right: 12%;
+}
+
+.pendant-sparkles span:nth-child(6) {
+    top: 12%;
+    right: 38%;
+    font-size: 17px;
+}
+
+.pendant-sparkles span:nth-child(7) {
+    bottom: 12%;
+    right: 30%;
+}
+
+.pendant-sparkles span:nth-child(8) {
+    top: 48%;
+    right: 8%;
+}
+
+.pendant-sparkles span:nth-child(9) {
+    bottom: 8%;
+    left: 45%;
+}
+
+.pendant-sparkles span:nth-child(10) {
+    top: 30%;
+    left: 30%;
+}
+
+.memory-sparkles span:nth-child(13) {
+    top: 22%;
+    left: 5%;
+}
+
+.memory-sparkles span:nth-child(14) {
+    top: 72%;
+    right: 25%;
+}
+
+.memory-sparkles span:nth-child(15) {
+    bottom: 20%;
+    left: 32%;
+}
+
+.memory-sparkles span:nth-child(16) {
+    top: 82%;
+    left: 12%;
+}
+
+.memory-sparkles span:nth-child(17) {
+    top: 25%;
+    right: 30%;
+}
+
+.memory-sparkles span:nth-child(18) {
+    bottom: 28%;
+    right: 8%;
+}
+
+.birthday-typography {
+    position: relative;
+    z-index: 2;
+    transform-origin: center center;
+    will-change: transform;
+}
+
+@media (max-width: 600px) {
+    .memory-page {
+        min-height: 900px;
+    }
+
+    .heart-photo-album {
+        width: 94vw;
+        height: 310px;
+        top: 48%;
+        right: 3%;
+        transform-origin: center center;
+        will-change: transform;
+    }
+}
+
+.memory-sparkles {
+    pointer-events: none;
+}
+
+.vogue-name {
+    color: #6B263D;
+}
+
+.vogue-subtitle {
+    color: #49313A;
+}
+
+/* PENDANT CHAIN CONNECTION FIX */
+
+.birthday-typography-page {
+    overflow: visible;
+    position: relative;
+    z-index: 2;
+}
+
+.pendant-page {
+    position: relative;
+    z-index: 1;
+}
+
+/* CONNECTED PENDANT CHAIN */
+
+.birthday-typography-page .pendant-string {
+    top: 70%;
+    height: 40vh;
+}
+
+.pendant-page .pendant {
+    top: 10vh;
 }
