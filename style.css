@@ -538,7 +538,7 @@ body {
 
 .flying-letter {
     display: inline-block;
-    animation: letterFlyAway 5.8s ease-in forwards;
+    animation: letterFlyAway 9.5s ease-in forwards;
     animation-delay: var(--delay);
     will-change: transform, opacity;
     backface-visibility: hidden;
@@ -2043,7 +2043,7 @@ body {
     height: 100%;
     pointer-events: none;
     user-select: none;
-    z-index: 5;
+    z-index: 1;
 }
 
 .page-sparkles span {
@@ -2094,8 +2094,8 @@ body {
 }
 
 .memory-sparkles span:nth-child(7) {
-    top: 8%;
-    left: 8%;
+    top: 19%;
+    left: 9%;
     font-size: 17px;
 }
 
@@ -2373,4 +2373,38 @@ body {
 
 .pendant-page .pendant {
     top: 10vh;
+}
+
+/* MOVE 11:11 ABOVE DEC 30 */
+
+.memory-sparkles span:nth-child(7) {
+    top: 3%;
+    left: 50%;
+}
+
+/* MOBILE DECORATION SAFETY */
+@media (max-width: 600px) {
+
+    .page-sparkles {
+        z-index: 1;
+    }
+
+    .birthday-typography {
+        position: relative;
+        z-index: 2;
+    }
+
+    .phone-screen p,
+    .phone-screen h2 {
+        position: relative;
+        z-index: 2;
+    }
+
+}
+
+/* MOBILE PHONE PAGE FIX */
+@media (max-width: 600px) {
+    .phone-screen img {
+        height: 65%;
+    }
 }
