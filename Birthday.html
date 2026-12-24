@@ -14,6 +14,8 @@
 
     <main class="birthday-page" style="background-image: url('images/pic1.jpg');">
 
+        <canvas id="fireworksCanvas"></canvas>
+
         <div class="balloons" id="balloons">
             <span class="balloon red"></span>
             <span class="balloon yellow"></span>
@@ -339,6 +341,102 @@
             progressFill.style.width = "0%";
         });
 
+        const fireworksCanvas = document.getElementById("fireworksCanvas");
+        const ctx = fireworksCanvas.getContext("2d");
+
+        let fireworks = [];
+
+        function resizeFireworksCanvas() {
+            fireworksCanvas.width = fireworksCanvas.offsetWidth * window.devicePixelRatio;
+            fireworksCanvas.height = fireworksCanvas.offsetHeight * window.devicePixelRatio;
+            ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+        }
+
+        resizeFireworksCanvas();
+        window.addEventListener("resize", resizeFireworksCanvas);
+
+        let fireworksRunning = false;
+
+        function launchFirework(x, y) {
+            const colors = ["#ff4d6d", "#ffd166", "#ffffff", "#c77dff", "#70e1f5"];
+
+            for (let i = 0; i < 45; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 4 + 2;
+
+                fireworks.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    radius: Math.random() * 2 + 1,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+
+            if (!fireworksRunning) {
+                fireworksRunning = true;
+                requestAnimationFrame(animateFireworks);
+            }
+        }
+
+        function animateFireworks() {
+            const width = fireworksCanvas.clientWidth;
+            const height = fireworksCanvas.clientHeight;
+
+            ctx.clearRect(0, 0, width, height);
+
+            fireworks = fireworks.filter(particle => particle.alpha > 0.02);
+
+            fireworks.forEach(particle => {
+                particle.x += particle.vx;
+                particle.y += particle.vy;
+                particle.vy += 0.035;
+                particle.alpha -= 0.012;
+
+                ctx.globalAlpha = particle.alpha;
+                ctx.fillStyle = particle.color;
+                ctx.beginPath();
+                ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            ctx.globalAlpha = 1;
+
+            if (fireworks.length > 0) {
+                requestAnimationFrame(animateFireworks);
+            } else {
+                fireworksRunning = false;
+                ctx.clearRect(0, 0, width, height);
+            }
+        }
+
+        function startFireworks() {
+            const width = fireworksCanvas.clientWidth;
+            const height = fireworksCanvas.clientHeight;
+
+            launchFirework(
+                Math.random() * width,
+                Math.random() * height * 0.6 + 30
+            );
+
+            let count = 0;
+
+            const fireworkInterval = setInterval(function () {
+                launchFirework(
+                    Math.random() * width,
+                    Math.random() * height * 0.6 + 30
+                );
+
+                count++;
+
+                if (count >= 9) {
+                    clearInterval(fireworkInterval);
+                }
+            }, 450);
+        }
+
         const ageNumber = document.getElementById("ageNumber");
         const tapHint = document.getElementById("tapHint");
 
@@ -357,7 +455,7 @@
 
             if (ageNumber.textContent.trim() === "16") {
                 tapHint.style.display = "none";
-
+                startFireworks();
                 ageNumber.classList.add("burning");
 
                 setTimeout(function () {
