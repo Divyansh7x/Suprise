@@ -2417,3 +2417,33 @@ body {
         height: 65%;
     }
 }
+
+/* AGE NUMBER POSITION FIX */
+
+.birthday-content {
+    position: absolute;
+    top: 54%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    text-align: center;
+    z-index: 7;
+}
+
+.age-number {
+    font-size: clamp(100px, 22vw, 220px);
+    line-height: 1;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* MOBILE FIX */
+@media (max-width: 600px) {
+    .birthday-content {
+        top: 53%;
+    }
+
+    .age-number {
+        font-size: clamp(100px, 28vw, 155px);
+    }
+}
