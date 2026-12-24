@@ -462,19 +462,16 @@
 
         function startFireworks() {
             const width = fireworksCanvas.clientWidth;
-            let count = 0;
+           
 
             launchFirework(Math.random() * width * 0.7 + width * 0.15);
 
             const fireworkInterval = setInterval(function () {
                 launchFirework(Math.random() * width * 0.7 + width * 0.15);
 
-                count++;
+            }, 550);   
 
-                if (count >= 8) {
-                    clearInterval(fireworkInterval);
-                }
-            }, 550);
+              
         }
 
 
